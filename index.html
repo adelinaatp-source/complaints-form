@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Форма подачи жалобы: сведения клиента, описание обращения и способ получения ответа.">
+<meta name="robots" content="noindex, nofollow">
+<title>Подать жалобу — СКС</title>
+<style>
+#sks-complaint-form{color-scheme:light dark;--cf-bg:light-dark(#f3f6fb,#101822);--cf-paper:light-dark(#fff,#1b2735);--cf-ink:light-dark(#182a43,#edf3fc);--cf-muted:light-dark(#596a80,#b4c1d3);--cf-line:light-dark(#dce4ef,#3c4b60);--cf-blue:light-dark(#2456b8,#9bbdff);--cf-button:light-dark(#2456b8,#91b5ff);--cf-button-ink:light-dark(#fff,#102343);--cf-soft:light-dark(#edf3ff,#233d61);--cf-red:light-dark(#b82735,#ff9aa4);font:16px/1.5 "Segoe UI",Arial,sans-serif;color:var(--cf-ink)}
+#sks-complaint-form *{box-sizing:border-box}
+#sks-complaint-form [hidden]{display:none!important}
+#sks-complaint-form button,#sks-complaint-form input,#sks-complaint-form select,#sks-complaint-form textarea{font:inherit}
+#sks-complaint-form .cf-page{background:var(--cf-bg);border-radius:16px;overflow:hidden}
+#sks-complaint-form .cf-header{padding:21px 110px 21px 28px;background:var(--cf-paper);border-bottom:1px solid var(--cf-line);display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+#sks-complaint-form .cf-brand{font-size:26px;font-weight:750;letter-spacing:-1px;color:var(--cf-blue)}
+#sks-complaint-form .cf-header-label{font-size:14px;color:var(--cf-muted);padding-left:15px;border-left:1px solid var(--cf-line)}
+#sks-complaint-form .cf-demo{margin-left:auto;font-size:12px;padding:3px 8px;border:1px solid var(--cf-line);border-radius:5px;color:var(--cf-muted)}
+#sks-complaint-form .cf-content{max-width:780px;padding:32px 28px 28px;margin:auto}
+#sks-complaint-form .cf-intro{margin:0 0 25px}
+#sks-complaint-form h1{font-size:34px;line-height:1.15;letter-spacing:-.7px;font-weight:650;margin:0 0 12px}
+#sks-complaint-form .cf-intro p{color:var(--cf-muted);margin:0;max-width:600px}
+#sks-complaint-form .cf-form{background:var(--cf-paper);border:1px solid var(--cf-line);border-radius:12px;padding:26px}
+#sks-complaint-form .cf-required-note{margin:0 0 24px;color:var(--cf-muted);font-size:13px}
+#sks-complaint-form .cf-required{color:var(--cf-blue)}
+#sks-complaint-form fieldset{margin:0;padding:0;border:0;min-width:0}
+#sks-complaint-form legend{padding:0;margin:0 0 16px;font-weight:650;font-size:19px;letter-spacing:-.2px}
+#sks-complaint-form .cf-section+.cf-section{margin-top:27px;padding-top:24px;border-top:1px solid var(--cf-line)}
+#sks-complaint-form .cf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+#sks-complaint-form .cf-full{grid-column:1/-1}
+#sks-complaint-form .cf-field{display:flex;flex-direction:column;min-width:0;gap:7px}
+#sks-complaint-form .cf-field>label,#sks-complaint-form .cf-label{font-size:14px;font-weight:500;display:block}
+#sks-complaint-form input:not([type=radio]),#sks-complaint-form select,#sks-complaint-form textarea{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--cf-line);border-radius:7px;background:var(--cf-paper);color:var(--cf-ink);line-height:1.4;min-height:46px}
+#sks-complaint-form input::placeholder,#sks-complaint-form textarea::placeholder{color:var(--cf-muted);opacity:.85}
+#sks-complaint-form select{padding-right:30px}
+#sks-complaint-form textarea{resize:vertical;min-height:112px}
+#sks-complaint-form [aria-invalid=true]{border-color:var(--cf-red)!important}
+#sks-complaint-form .cf-help{font-size:12px;color:var(--cf-muted);margin:0}
+#sks-complaint-form .cf-error{color:var(--cf-red);font-size:13px;margin:0}
+#sks-complaint-form .cf-count{text-align:right;font-size:12px;color:var(--cf-muted)}
+#sks-complaint-form .cf-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#sks-complaint-form .cf-choice{border:1px solid var(--cf-line);border-radius:8px;display:flex;gap:10px;align-items:flex-start;padding:12px;font-size:14px;min-width:0}
+#sks-complaint-form .cf-choice input{accent-color:var(--cf-blue);margin:4px 0 0;width:17px;height:17px;flex-shrink:0}
+#sks-complaint-form .cf-choice:has(input:checked){border-color:var(--cf-blue);background:var(--cf-soft)}
+#sks-complaint-form .cf-choice strong{display:block;font-weight:600}
+#sks-complaint-form .cf-choice small{display:block;color:var(--cf-muted);font-size:12px;margin-top:3px}
+#sks-complaint-form .cf-reply{margin-top:18px;display:grid;gap:16px}
+#sks-complaint-form .cf-reply legend{font-size:14px;font-weight:500;margin-bottom:8px}
+#sks-complaint-form .cf-attachment{padding:15px;background:var(--cf-bg);border:1px dashed var(--cf-line);border-radius:8px}
+#sks-complaint-form .cf-attachment-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px 15px}
+#sks-complaint-form .cf-secondary{padding:9px 14px;min-height:44px;background:var(--cf-paper);color:var(--cf-blue);border:1px solid var(--cf-line);border-radius:6px;font-weight:600;font-size:14px}
+#sks-complaint-form .cf-files{list-style:none;padding:0;margin:10px 0 0}
+#sks-complaint-form .cf-files:empty{display:none}
+#sks-complaint-form .cf-files li{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--cf-line);font-size:13px}
+#sks-complaint-form .cf-file-title{min-width:0;flex:1;overflow-wrap:anywhere}
+#sks-complaint-form .cf-file-title small{display:block;color:var(--cf-muted);font-size:12px}
+#sks-complaint-form .cf-remove{color:var(--cf-blue);font-size:13px;background:none;border:0;padding:8px 0 8px 8px;min-height:44px}
+#sks-complaint-form .cf-submit-area{margin-top:26px;padding-top:22px;border-top:1px solid var(--cf-line);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#sks-complaint-form .cf-submit{padding:13px 22px;min-height:48px;color:var(--cf-button-ink);background:var(--cf-button);border:0;border-radius:7px;font-size:16px;font-weight:600}
+#sks-complaint-form .cf-submit-area .cf-help{flex:1;min-width:180px}
+#sks-complaint-form .cf-alert{color:var(--cf-red);font-size:14px;margin:15px 0 0}
+#sks-complaint-form .cf-footer{padding:17px 0 0;color:var(--cf-muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#sks-complaint-form .cf-success{background:var(--cf-paper);border:1px solid var(--cf-line);border-radius:12px;padding:32px}
+#sks-complaint-form .cf-success h2{font-size:27px;line-height:1.2;font-weight:650;margin:0 0 12px}
+#sks-complaint-form .cf-success p{margin:0 0 18px;color:var(--cf-muted)}
+#sks-complaint-form .cf-receipt{padding:18px;background:var(--cf-soft);border-radius:8px;margin:22px 0}
+#sks-complaint-form .cf-receipt small{font-size:13px;color:var(--cf-muted)}
+#sks-complaint-form .cf-receipt strong{display:block;font-size:27px;letter-spacing:.5px;margin:4px 0}
+#sks-complaint-form .cf-receipt span{display:block;font-size:14px;overflow-wrap:anywhere}
+@media(max-width:540px){#sks-complaint-form .cf-header{padding:16px 95px 16px 18px;gap:8px 12px}#sks-complaint-form .cf-header-label{border:0;padding:0;font-size:12px}#sks-complaint-form .cf-demo{margin-left:0}#sks-complaint-form .cf-content{padding:25px 14px 18px}#sks-complaint-form h1{font-size:29px}#sks-complaint-form .cf-form{padding:19px 15px}#sks-complaint-form .cf-grid,#sks-complaint-form .cf-choices{grid-template-columns:minmax(0,1fr)}#sks-complaint-form .cf-submit{width:100%}#sks-complaint-form .cf-success{padding:22px 18px}#sks-complaint-form .cf-submit-area .cf-help{min-width:0;flex-basis:100%}}
+
+html{color-scheme:light dark;background:light-dark(#f3f6fb,#101822)}
+body{margin:0}
+#sks-complaint-form .cf-page{border-radius:0;min-height:100svh;overflow:visible}
+#sks-complaint-form .cf-header{padding:22px max(24px,calc((100vw - 880px)/2));gap:16px}
+#sks-complaint-form .cf-content{max-width:880px;padding:48px 24px 28px}
+#sks-complaint-form .cf-intro{margin-bottom:28px}
+#sks-complaint-form h1{font-size:38px}
+#sks-complaint-form .cf-form{padding:32px}
+#sks-complaint-form .cf-section+.cf-section{border:0;padding-top:0;margin-top:30px}
+#sks-complaint-form .cf-section>legend{width:100%;margin-bottom:20px;padding-top:24px;border-top:1px solid var(--cf-line)}
+#sks-complaint-form .cf-section:first-of-type>legend{padding-top:0;border-top:0}
+#sks-complaint-form .cf-header-label,#sks-complaint-form .cf-field>label,#sks-complaint-form .cf-label{font-size:14px}
+#sks-complaint-form .cf-help,#sks-complaint-form .cf-demo,#sks-complaint-form .cf-footer,#sks-complaint-form .cf-choice small{font-size:13px}
+#sks-complaint-form .cf-intro p{max-width:650px}
+#sks-complaint-form .cf-select{position:relative}
+#sks-complaint-form .cf-select select{appearance:none;padding-right:38px}
+#sks-complaint-form .cf-select:after{content:'';position:absolute;right:17px;top:17px;width:7px;height:7px;border-right:2px solid var(--cf-muted);border-bottom:2px solid var(--cf-muted);transform:rotate(45deg);pointer-events:none}
+#sks-complaint-form button,#sks-complaint-form .cf-choice{cursor:pointer}
+#sks-complaint-form .cf-footer{padding-top:24px}
+@media(max-width:540px){
+ #sks-complaint-form .cf-header{padding:18px 20px;gap:6px 12px}
+ #sks-complaint-form .cf-header-label{font-size:13px}
+ #sks-complaint-form .cf-demo{flex-basis:100%;border:0;padding:0;margin:3px 0 0}
+ #sks-complaint-form .cf-content{padding:30px 14px 24px}
+ #sks-complaint-form h1{font-size:30px}
+ #sks-complaint-form .cf-form{padding:23px 17px}
+ #sks-complaint-form .cf-section+.cf-section{margin-top:24px}
+ #sks-complaint-form .cf-footer{display:block}
+ #sks-complaint-form .cf-footer span{display:block;margin-top:3px}
+}
+</style>
+</head>
+<body>
+<div id="sks-complaint-form" aria-label="Форма подачи жалобы для клиентов СКС">
+ <div class="cf-page">
+  <header class="cf-header"><div class="cf-brand">СКС</div><div class="cf-header-label">Обращения клиентов</div><span class="cf-demo">Демонстрационная версия</span></header>
+  <main class="cf-content">
+   <div class="cf-intro"><h1>Подать жалобу</h1><p>Расскажите, что произошло и какого решения вы ожидаете. Укажите контакты, чтобы мы могли связаться с вами.</p></div>
+   <form class="cf-form" novalidate>
+    <p class="cf-required-note"><span class="cf-required">*</span> Обязательные поля</p>
+    <fieldset class="cf-section"><legend>Данные клиента</legend><div class="cf-grid">
+     <div class="cf-field cf-full"><label for="cf-name">ФИО клиента <span class="cf-required">*</span></label><input id="cf-name" name="name" autocomplete="name" placeholder="Фамилия, имя, отчество" maxlength="160" required aria-describedby="cf-name-error"><p id="cf-name-error" class="cf-error" hidden></p></div>
+     <div class="cf-field"><label for="cf-office">ОП / Подразделение <span class="cf-required">*</span></label><div class="cf-select"><select id="cf-office" name="office" required aria-describedby="cf-office-error"><option value="">Выберите подразделение</option><option value="op5">ОП-5 Транспортная</option><option value="other">Другое подразделение</option></select></div><p id="cf-office-error" class="cf-error" hidden></p></div>
+     <div class="cf-field"><label for="cf-phone">Контактный телефон <span class="cf-required">*</span></label><input id="cf-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" maxlength="25" required aria-describedby="cf-phone-error"><p id="cf-phone-error" class="cf-error" hidden></p></div>
+     <div class="cf-field cf-full" id="cf-office-other-wrap" hidden><label for="cf-office-other">Номер или адрес подразделения <span class="cf-required">*</span></label><input id="cf-office-other" name="officeOther" maxlength="200" placeholder="Укажите номер ОП или адрес" disabled aria-describedby="cf-office-other-error"><p id="cf-office-other-error" class="cf-error" hidden></p></div>
+    </div></fieldset>
+    <fieldset class="cf-section"><legend>О жалобе</legend><div class="cf-grid">
+     <div class="cf-field"><label for="cf-product">Продукт <span class="cf-required">*</span></label><div class="cf-select"><select id="cf-product" name="product" required aria-describedby="cf-product-error"><option value="">Выберите из списка</option><option value="loan">Заём под залог</option><option value="purchase">Покупка товара</option><option value="other">Другое</option></select></div><p id="cf-product-error" class="cf-error" hidden></p></div>
+     <div class="cf-field"><label for="cf-date">Дата обращения <span class="cf-required">*</span></label><input id="cf-date" name="date" type="date" required aria-describedby="cf-date-error"><p id="cf-date-error" class="cf-error" hidden></p></div>
+     <div class="cf-field cf-full"><label for="cf-description">Описание жалобы <span class="cf-required">*</span></label><textarea id="cf-description" name="description" placeholder="Опишите ситуацию: что произошло, когда и какого решения вы ожидаете." rows="4" maxlength="4000" required aria-describedby="cf-description-error"></textarea><p id="cf-description-error" class="cf-error" hidden></p><span class="cf-count">0 / 4 000</span></div>
+     <div class="cf-field cf-full"><span class="cf-label" id="cf-files-label">Файл с письмом</span><div class="cf-attachment"><div class="cf-attachment-head"><button class="cf-secondary cursor-interaction" type="button" id="cf-attach">Прикрепить письмо</button><span class="cf-help">PDF, JPG, PNG или DOCX<br>При наличии</span></div><input id="cf-files-input" type="file" accept=".pdf,.jpg,.jpeg,.png,.docx" multiple aria-labelledby="cf-files-label" hidden><ul class="cf-files" aria-label="Прикреплённые документы"></ul><p class="cf-error cf-files-error" role="alert" hidden></p></div></div>
+    </div></fieldset>
+    <fieldset class="cf-section"><legend>Как вам ответить</legend>
+     <fieldset><legend class="cf-label" style="font-size:14px;font-weight:500;margin-bottom:10px">Вид ответа <span class="cf-required">*</span></legend><div class="cf-choices">
+      <label class="cf-choice cursor-interaction"><input type="radio" name="official" value="yes" required aria-describedby="cf-official-error"><span><strong>Официальный</strong><small>Получить письменный ответ</small></span></label>
+      <label class="cf-choice cursor-interaction"><input type="radio" name="official" value="no" required aria-describedby="cf-official-error"><span><strong>Неофициальный</strong><small>Обсудить жалобу по телефону</small></span></label>
+     </div><p id="cf-official-error" class="cf-error" hidden></p></fieldset>
+     <div class="cf-reply" hidden>
+      <fieldset><legend>Способ получения ответа <span class="cf-required">*</span></legend><div class="cf-choices"><label class="cf-choice cursor-interaction"><input type="radio" name="method" value="email" checked><span>Электронная почта</span></label><label class="cf-choice cursor-interaction"><input type="radio" name="method" value="post"><span>Почтовое отправление</span></label></div></fieldset>
+      <div class="cf-field" id="cf-email-wrap"><label for="cf-email">Email для ответа <span class="cf-required">*</span></label><input id="cf-email" name="email" type="email" autocomplete="email" maxlength="200" placeholder="name@example.ru" disabled aria-describedby="cf-email-error"><p id="cf-email-error" class="cf-error" hidden></p></div>
+      <div class="cf-field" id="cf-address-wrap" hidden><label for="cf-address">Почтовый адрес для ответа <span class="cf-required">*</span></label><textarea id="cf-address" name="address" rows="3" autocomplete="street-address" maxlength="500" placeholder="Индекс, регион, город, улица, дом, квартира" disabled aria-describedby="cf-address-error"></textarea><p id="cf-address-error" class="cf-error" hidden></p></div>
+     </div>
+    </fieldset>
+    <div class="cf-submit-area"><button type="submit" class="cf-submit cursor-interaction">Отправить жалобу</button><p class="cf-help">Демонстрационная форма.<br>Данные не отправляются.</p></div>
+    <p class="cf-alert" role="alert" hidden></p>
+   </form>
+   <section class="cf-success" aria-label="Результат проверки формы" hidden><h2>Форма заполнена</h2><p>В рабочей форме после отправки появится подтверждение регистрации обращения.</p><div class="cf-receipt"><small>Пример регистрационного номера</small><strong>ДЕМО-0001</strong><span class="cf-receipt-channel"></span></div><p>Это демонстрация. Обращение не отправлено.</p><button class="cf-secondary cursor-interaction" id="cf-back" type="button">Вернуться к форме</button></section>
+   <footer class="cf-footer"><span>СКС — обращения клиентов</span><span>Форма обратной связи</span></footer>
+  </main>
+ </div>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById('sks-complaint-form'),form=root.querySelector('form'),success=root.querySelector('.cf-success'),alert=root.querySelector('.cf-alert');
+ const byId=id=>root.querySelector('#'+id);let attachments=[];
+ const today=new Date(),dateToday=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
+ byId('cf-date').value=dateToday;byId('cf-date').max=dateToday;
+ const fields=['name','office','phone','office-other','product','date','description','email','address'];
+ const value=name=>form.elements[name]?.value||'';
+ function error(name,message){const el=byId('cf-'+name),note=byId('cf-'+name+'-error');if(el)el.setAttribute('aria-invalid',String(!!message));if(note){note.textContent=message;note.hidden=!message;}}
+ function sync(){
+  const other=value('office')==='other';byId('cf-office-other-wrap').hidden=!other;byId('cf-office-other').disabled=!other;byId('cf-office-other').required=other;
+  const official=value('official')==='yes',post=value('method')==='post';
+  root.querySelector('.cf-reply').hidden=!official;
+  form.querySelectorAll('[name="method"]').forEach(el=>{el.disabled=!official;el.required=official;});
+  byId('cf-email-wrap').hidden=post;byId('cf-address-wrap').hidden=!post;
+  byId('cf-email').disabled=!official||post;byId('cf-email').required=official&&!post;
+  byId('cf-address').disabled=!official||!post;byId('cf-address').required=official&&post;
+  for(const name of ['office-other','email','address'])if(byId('cf-'+name).disabled)error(name,'');
+  root.querySelector('.cf-count').textContent=value('description').length.toLocaleString('ru-RU')+' / 4 000';
+ }
+ function showFiles(){
+  const list=root.querySelector('.cf-files');list.replaceChildren();
+  attachments.forEach((f,i)=>{const li=document.createElement('li'),title=document.createElement('span'),size=document.createElement('small'),remove=document.createElement('button');title.className='cf-file-title';title.textContent=f.name;size.textContent=f.size<1024?'Менее 1 КБ':Math.ceil(f.size/1024).toLocaleString('ru-RU')+' КБ';title.append(size);remove.type='button';remove.className='cf-remove cursor-interaction';remove.textContent='Убрать';remove.setAttribute('aria-label','Убрать файл '+f.name);remove.addEventListener('click',()=>{attachments.splice(i,1);showFiles();});li.append(title,remove);list.append(li);});
+ }
+ byId('cf-attach').addEventListener('click',()=>byId('cf-files-input').click());
+ byId('cf-files-input').addEventListener('change',e=>{
+  const invalid=[];for(const f of e.target.files){if(!/\.(pdf|jpe?g|png|docx)$/i.test(f.name)){invalid.push(f.name);continue;}if(!attachments.some(x=>x.name===f.name&&x.size===f.size))attachments.push({name:f.name,size:f.size});}
+  const msg=root.querySelector('.cf-files-error');msg.textContent=invalid.length?'Не добавлены файлы: '+invalid.join(', ')+'. Выберите PDF, JPG, PNG или DOCX.':'';msg.hidden=!invalid.length;showFiles();e.target.value='';
+ });
+ form.addEventListener('input',e=>{if(e.target.id?.startsWith('cf-'))error(e.target.id.slice(3),'');alert.hidden=true;sync();});
+ form.addEventListener('change',e=>{sync();if(e.target.name==='official'){error('official','');form.querySelectorAll('[name="official"]').forEach(x=>x.removeAttribute('aria-invalid'));}});
+ form.addEventListener('submit',e=>{
+  e.preventDefault();sync();let first=null;let count=0;
+  fields.forEach(name=>{
+   const el=byId('cf-'+name);let message='';
+   if(!el.disabled&&el.required){if(!el.value.trim())message='Заполните это поле.';else if(name==='phone'&&!/^[+\d\s()\-]+$/.test(el.value))message='Укажите номер телефона.';else if(name==='phone'&&(el.value.replace(/\D/g,'').length<7||el.value.replace(/\D/g,'').length>15))message='Проверьте номер: от 7 до 15 цифр.';else if(name==='email'&&el.validity.typeMismatch)message='Укажите email в формате name@example.ru.';else if(name==='date'&&el.validity.rangeOverflow)message='Дата обращения не может быть позже сегодняшней.';else if(!el.checkValidity())message='Проверьте значение поля.';}
+   error(name,message);if(message){count++;first??=el;}
+  });
+  const official=value('official');error('official',official?'':'Выберите вид ответа.');if(!official){count++;const radio=form.querySelector('[name="official"]');radio.setAttribute('aria-invalid','true');first??=radio;}
+  if(count){alert.textContent='Проверьте обязательные поля — они отмечены выше.';alert.hidden=false;first.focus();return;}
+  alert.hidden=true;root.querySelector('.cf-receipt-channel').textContent=official==='yes'?(value('method')==='post'?'Способ ответа: почтовое отправление':'Способ ответа: электронная почта'):'Способ связи: звонок специалиста';form.hidden=true;root.querySelector('.cf-intro').hidden=true;success.hidden=false;byId('cf-back').focus({preventScroll:true});success.scrollIntoView({block:'start'});
+ });
+ byId('cf-back').addEventListener('click',()=>{success.hidden=true;form.hidden=false;root.querySelector('.cf-intro').hidden=false;byId('cf-name').focus({preventScroll:true});root.querySelector('.cf-intro').scrollIntoView({block:'start'});});
+ sync();
+})();
+</script>
+</body>
+</html>
