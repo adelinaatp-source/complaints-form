@@ -44,7 +44,7 @@
 #sks-complaint-form .cf-choice:has(input:checked){border-color:var(--cf-blue);background:var(--cf-soft)}
 #sks-complaint-form .cf-choice strong{display:block;font-weight:600}
 #sks-complaint-form .cf-choice small{display:block;color:var(--cf-muted);font-size:12px;margin-top:3px}
-#sks-complaint-form .cf-reply{margin-top:18px;display:grid;gap:16px}
+#sks-complaint-form .cf-reply{display:grid;gap:18px}
 #sks-complaint-form .cf-reply legend{font-size:14px;font-weight:500;margin-bottom:8px}
 #sks-complaint-form .cf-attachment{padding:15px;background:var(--cf-bg);border:1px dashed var(--cf-line);border-radius:8px}
 #sks-complaint-form .cf-attachment-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px 15px}
@@ -119,19 +119,17 @@ body{margin:0}
      <div class="cf-field"><label for="cf-product">Продукт <span class="cf-required">*</span></label><div class="cf-select"><select id="cf-product" name="product" required aria-describedby="cf-product-error"><option value="">Выберите из списка</option><option value="loan">Заём под залог</option><option value="purchase">Покупка товара</option><option value="other">Другое</option></select></div><p id="cf-product-error" class="cf-error" hidden></p></div>
      <div class="cf-field"><label for="cf-date">Дата обращения <span class="cf-required">*</span></label><input id="cf-date" name="date" type="date" required aria-describedby="cf-date-error"><p id="cf-date-error" class="cf-error" hidden></p></div>
      <div class="cf-field cf-full"><label for="cf-description">Описание жалобы <span class="cf-required">*</span></label><textarea id="cf-description" name="description" placeholder="Опишите ситуацию: что произошло, когда и какого решения вы ожидаете." rows="4" maxlength="4000" required aria-describedby="cf-description-error"></textarea><p id="cf-description-error" class="cf-error" hidden></p><span class="cf-count">0 / 4 000</span></div>
-     <div class="cf-field cf-full"><span class="cf-label" id="cf-files-label">Файл с письмом</span><div class="cf-attachment"><div class="cf-attachment-head"><button class="cf-secondary cursor-interaction" type="button" id="cf-attach">Прикрепить письмо</button><span class="cf-help">PDF, JPG, PNG или DOCX<br>При наличии</span></div><input id="cf-files-input" type="file" accept=".pdf,.jpg,.jpeg,.png,.docx" multiple aria-labelledby="cf-files-label" hidden><ul class="cf-files" aria-label="Прикреплённые документы"></ul><p class="cf-error cf-files-error" role="alert" hidden></p></div></div>
-    </div></fieldset>
-    <fieldset class="cf-section"><legend>Как вам ответить</legend>
-     <fieldset><legend class="cf-label" style="font-size:14px;font-weight:500;margin-bottom:10px">Вид ответа <span class="cf-required">*</span></legend><div class="cf-choices">
-      <label class="cf-choice cursor-interaction"><input type="radio" name="official" value="yes" required aria-describedby="cf-official-error"><span><strong>Официальный</strong><small>Получить письменный ответ</small></span></label>
-      <label class="cf-choice cursor-interaction"><input type="radio" name="official" value="no" required aria-describedby="cf-official-error"><span><strong>Неофициальный</strong><small>Обсудить жалобу по телефону</small></span></label>
+     <fieldset class="cf-full" id="cf-official-group"><legend class="cf-label" style="font-size:14px;font-weight:500;margin-bottom:10px">Нужен официальный ответ? <span class="cf-required">*</span></legend><div class="cf-choices">
+      <label class="cf-choice cursor-interaction"><input type="radio" name="official" value="yes" required aria-describedby="cf-official-error"><span>Да</span></label>
+      <label class="cf-choice cursor-interaction"><input type="radio" name="official" value="no" required aria-describedby="cf-official-error"><span>Нет</span></label>
      </div><p id="cf-official-error" class="cf-error" hidden></p></fieldset>
-     <div class="cf-reply" hidden>
-      <fieldset><legend>Способ получения ответа <span class="cf-required">*</span></legend><div class="cf-choices"><label class="cf-choice cursor-interaction"><input type="radio" name="method" value="email" checked><span>Электронная почта</span></label><label class="cf-choice cursor-interaction"><input type="radio" name="method" value="post"><span>Почтовое отправление</span></label></div></fieldset>
+     <div class="cf-reply cf-full" hidden>
+      <div class="cf-field"><span class="cf-label" id="cf-files-label">Письменное обращение <span class="cf-required">*</span></span><div class="cf-attachment"><div class="cf-attachment-head"><button class="cf-secondary cursor-interaction" type="button" id="cf-attach" aria-describedby="cf-files-help cf-files-required-error cf-files-error">Прикрепить обращение</button><span class="cf-help" id="cf-files-help">Скан или фотография жалобы.<br>PDF, JPG, PNG или DOCX</span></div><input id="cf-files-input" type="file" accept=".pdf,.jpg,.jpeg,.png,.docx" multiple aria-labelledby="cf-files-label" disabled hidden><ul class="cf-files" aria-label="Прикреплённые документы"></ul><p id="cf-files-required-error" class="cf-error" role="alert" hidden></p><p id="cf-files-error" class="cf-error cf-files-error" role="alert" hidden></p></div></div>
+      <fieldset><legend>Куда направить ответ? <span class="cf-required">*</span></legend><div class="cf-choices"><label class="cf-choice cursor-interaction"><input type="radio" name="method" value="email" checked><span>На email</span></label><label class="cf-choice cursor-interaction"><input type="radio" name="method" value="post"><span>На почтовый адрес</span></label></div></fieldset>
       <div class="cf-field" id="cf-email-wrap"><label for="cf-email">Email для ответа <span class="cf-required">*</span></label><input id="cf-email" name="email" type="email" autocomplete="email" maxlength="200" placeholder="name@example.ru" disabled aria-describedby="cf-email-error"><p id="cf-email-error" class="cf-error" hidden></p></div>
       <div class="cf-field" id="cf-address-wrap" hidden><label for="cf-address">Почтовый адрес для ответа <span class="cf-required">*</span></label><textarea id="cf-address" name="address" rows="3" autocomplete="street-address" maxlength="500" placeholder="Индекс, регион, город, улица, дом, квартира" disabled aria-describedby="cf-address-error"></textarea><p id="cf-address-error" class="cf-error" hidden></p></div>
      </div>
-    </fieldset>
+    </div></fieldset>
     <div class="cf-submit-area"><button type="submit" class="cf-submit cursor-interaction">Отправить жалобу</button><p class="cf-help">Демонстрационная форма.<br>Данные не отправляются.</p></div>
     <p class="cf-alert" role="alert" hidden></p>
    </form>
@@ -149,10 +147,14 @@ body{margin:0}
  const fields=['name','office','phone','office-other','product','date','description','email','address'];
  const value=name=>form.elements[name]?.value||'';
  function error(name,message){const el=byId('cf-'+name),note=byId('cf-'+name+'-error');if(el)el.setAttribute('aria-invalid',String(!!message));if(note){note.textContent=message;note.hidden=!message;}}
+ function fileRequiredError(message){const note=byId('cf-files-required-error');note.textContent=message;note.hidden=!message;byId('cf-attach').setAttribute('aria-invalid',String(!!message));}
  function sync(){
   const other=value('office')==='other';byId('cf-office-other-wrap').hidden=!other;byId('cf-office-other').disabled=!other;byId('cf-office-other').required=other;
   const official=value('official')==='yes',post=value('method')==='post';
   root.querySelector('.cf-reply').hidden=!official;
+  byId('cf-files-input').disabled=!official;byId('cf-files-input').required=official&&!attachments.length;
+  if(!official||attachments.length)fileRequiredError('');
+  if(!official){byId('cf-files-error').hidden=true;byId('cf-files-error').textContent='';}
   form.querySelectorAll('[name="method"]').forEach(el=>{el.disabled=!official;el.required=official;});
   byId('cf-email-wrap').hidden=post;byId('cf-address-wrap').hidden=!post;
   byId('cf-email').disabled=!official||post;byId('cf-email').required=official&&!post;
@@ -163,6 +165,7 @@ body{margin:0}
  function showFiles(){
   const list=root.querySelector('.cf-files');list.replaceChildren();
   attachments.forEach((f,i)=>{const li=document.createElement('li'),title=document.createElement('span'),size=document.createElement('small'),remove=document.createElement('button');title.className='cf-file-title';title.textContent=f.name;size.textContent=f.size<1024?'Менее 1 КБ':Math.ceil(f.size/1024).toLocaleString('ru-RU')+' КБ';title.append(size);remove.type='button';remove.className='cf-remove cursor-interaction';remove.textContent='Убрать';remove.setAttribute('aria-label','Убрать файл '+f.name);remove.addEventListener('click',()=>{attachments.splice(i,1);showFiles();});li.append(title,remove);list.append(li);});
+  sync();
  }
  byId('cf-attach').addEventListener('click',()=>byId('cf-files-input').click());
  byId('cf-files-input').addEventListener('change',e=>{
@@ -178,7 +181,9 @@ body{margin:0}
    if(!el.disabled&&el.required){if(!el.value.trim())message='Заполните это поле.';else if(name==='phone'&&!/^[+\d\s()\-]+$/.test(el.value))message='Укажите номер телефона.';else if(name==='phone'&&(el.value.replace(/\D/g,'').length<7||el.value.replace(/\D/g,'').length>15))message='Проверьте номер: от 7 до 15 цифр.';else if(name==='email'&&el.validity.typeMismatch)message='Укажите email в формате name@example.ru.';else if(name==='date'&&el.validity.rangeOverflow)message='Дата обращения не может быть позже сегодняшней.';else if(!el.checkValidity())message='Проверьте значение поля.';}
    error(name,message);if(message){count++;first??=el;}
   });
-  const official=value('official');error('official',official?'':'Выберите вид ответа.');if(!official){count++;const radio=form.querySelector('[name="official"]');radio.setAttribute('aria-invalid','true');first??=radio;}
+  const official=value('official');error('official',official?'':'Укажите, нужен ли официальный ответ.');if(!official){count++;const radio=form.querySelector('[name="official"]');radio.setAttribute('aria-invalid','true');first??=radio;}
+  const missingFile=official==='yes'&&!attachments.length;fileRequiredError(missingFile?'Прикрепите письменное обращение для получения официального ответа.':'');
+  if(missingFile){count++;const button=byId('cf-attach');if(!first||(button.compareDocumentPosition(first)&Node.DOCUMENT_POSITION_FOLLOWING))first=button;}
   if(count){alert.textContent='Проверьте обязательные поля — они отмечены выше.';alert.hidden=false;first.focus();return;}
   alert.hidden=true;root.querySelector('.cf-receipt-channel').textContent=official==='yes'?(value('method')==='post'?'Способ ответа: почтовое отправление':'Способ ответа: электронная почта'):'Способ связи: звонок специалиста';form.hidden=true;root.querySelector('.cf-intro').hidden=true;success.hidden=false;byId('cf-back').focus({preventScroll:true});success.scrollIntoView({block:'start'});
  });
